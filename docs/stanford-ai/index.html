@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斯坦福 AI 学习路线图</title>
+<meta name="description" content="从零开始的斯坦福 AI 课程地图，含公开课视频、推荐先修和学习进度。">
+<style>
+:root{--paper:#f7f5f0;--ink:#231d1c;--muted:#655b56;--red:#881c28;--line:#e3dbd2;--white:#fffdfa;--live:#31634f}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Inter","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--red);text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #286b8b;outline-offset:3px}.wrap{max-width:1220px;margin:auto;padding:0 28px}.hero{background:#2e1018;color:#fff4e7;border-bottom:5px solid #ba4e55}.hero .wrap{padding-top:46px;padding-bottom:42px}.kicker{color:#f1aaa9;font-weight:750;letter-spacing:.13em;font-size:.78rem}.hero h1{font:700 clamp(2.15rem,6vw,4.6rem)/1.13 Georgia,"Songti SC",serif;margin:13px 0 14px}.hero p{max-width:650px;margin:0;color:#eed9d5}.hero a{color:#ffe5c6}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:38px;padding-top:29px}.sidebar{min-width:0}.panel{position:sticky;top:16px;background:var(--white);padding:19px;border:1px solid var(--line);border-radius:14px}.panel label{display:block;font-size:.85rem;font-weight:700;margin-top:12px}.panel input[type=search],.panel select{width:100%;background:white;border:1px solid #baaea4;border-radius:7px;padding:8px;margin-top:3px}.panel .check{display:flex;align-items:center;gap:7px;font-weight:500}.panel nav{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}.panel nav a{display:block;font-size:.86rem;padding:3px 0;text-decoration:none}.panel progress{width:100%;accent-color:var(--red)}.panel small{display:block;color:var(--muted)}.pathbox{background:#f1e5e2;border:1px solid #e2cbc6;border-radius:13px;padding:16px 18px;margin-bottom:1.6rem}.pathbox h2{font-size:1rem;margin:0 0 6px}.path{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}.path a{text-decoration:none;font-weight:700}.path .passed{text-decoration:line-through;color:#6b6059}.path .current{padding:2px 8px;background:var(--red);border-radius:5px;color:white}.pathbox p{margin:8px 0 0;color:#574b47;font-size:.86rem}.level{border-left:2px solid #d9c8bf;padding-left:22px;margin:0 0 34px;scroll-margin:20px}.level-head{position:relative}.level-head::before{position:absolute;content:"";width:12px;height:12px;background:var(--red);border:3px solid var(--paper);border-radius:50%;left:-32px;top:6px}.level h2{font:700 1.65rem Georgia,"Songti SC",serif;margin:0 0 4px}.level-head p{color:var(--muted);margin:0 0 12px}.group h3{font-size:.87rem;color:var(--red);margin:18px 0 8px;letter-spacing:.035em}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 13px;scroll-margin:18px;min-width:0}.card.next{border-color:#9b3540;box-shadow:inset 3px 0 #9b3540;background:#fff9f4}.card.done{background:#ebe8e4;border-color:#d6cfca;color:#635d59}.card.done strong,.card.done h4{text-decoration:line-through}.card header{display:flex;justify-content:space-between;gap:8px;align-items:start}.code{font:750 .92rem ui-monospace,monospace;color:var(--red)}.done .code{color:#625854}.card h4{font-size:.94rem;margin:4px 0 2px;line-height:1.36}.card p{font-size:.84rem;margin:5px 0;color:var(--muted)}.card .req{font-size:.76rem}.pill{display:inline-block;background:#eae5df;color:#4d4642;border-radius:5px;font-size:.72rem;padding:1px 5px;margin:2px 4px 0 0}.pill.v1,.pill.v2{background:#e1eee5;color:#235541}.pill.v3{background:#f4e7c9;color:#654806}.pill.n{background:#f0dadd;color:#7d1c28}.toggle{white-space:nowrap;background:white;border:1px solid #bcb0a8;border-radius:6px;font-size:.74rem;padding:3px 7px}.toggle[aria-pressed=true]{background:#e2ddd7}.links{font-size:.76rem;display:flex;flex-wrap:wrap;gap:12px;margin-top:7px}.foot{border-top:1px solid var(--line);padding:17px 0 38px;color:var(--muted);font-size:.84rem}.foot p{margin:0 0 7px}.foot a{margin-right:13px}.empty{padding:1rem;background:white;border-radius:10px}@media(max-width:890px){.layout{gap:20px;grid-template-columns:205px minmax(0,1fr)}.cards{grid-template-columns:1fr}}@media(max-width:650px){.wrap{padding-left:17px;padding-right:17px}.layout{display:block}.panel{position:static;margin-bottom:17px}.panel nav{display:none}.hero .wrap{padding-top:29px;padding-bottom:28px}.level{padding-left:16px}.level-head::before{left:-26px}.cards{grid-template-columns:1fr}}
+</style>
+<header class="hero"><div class="wrap"><div class="kicker">STANFORD · AI COURSE ROADMAP</div><h1>斯坦福 AI 学习路线图</h1><p>从零基础、数学与机器学习，到 Agent、模型系统和研究专题。对已有编程经验的学习者，建议从 <a href="#CS109">CS109</a> 和 <a href="#MATH51">MATH51</a> 查缺补漏，再进入 CS229。想先体验 AI 工具，可以从 CS193T 开始。</p></div></header>
+<div class="wrap layout">
+<aside class="sidebar"><div class="panel">
+<strong>学习进度</strong> <span id="count" aria-live="polite"></span><progress id="progress" value="0" max="1" aria-label="课程完成比例"></progress><small id="persist">进度保存于当前浏览器。</small>
+<label for="route">学习路线</label><select id="route"></select>
+<label for="query">找课程</label><input id="query" type="search" placeholder="如 CS329Z、扩散、概率">
+<label class="check"><input id="videos" type="checkbox"> 只看有公开视频的课程</label>
+<label class="check"><input id="hide" type="checkbox"> 隐藏已完成课程</label>
+<nav id="nav" aria-label="学习阶段"></nav>
+</div></aside>
+<main><section class="pathbox"><h2 id="pathTitle"></h2><div id="path" class="path"></div><p id="routeNote"></p></section><div id="levels"></div>
+<footer class="foot"><p>课程与可查视频截至 2026-11-15。层级、路线和卡片上的先修是自学建议，官方注册要求和各学期开课状态以课程页面为准。跨系同一门课合并计数。公开视频可以来自往届；选段可能只涵盖部分讲次、专题或项目展示。「未核实」表示暂未验证公开正课录像。</p><a href="https://bulletin.stanford.edu/programs/CS-MS">Stanford MS CS 目录</a><a href="https://explorecourses.stanford.edu/">ExploreCourses</a><a href="https://ai.stanford.edu/stanford-ai-courses/">Stanford AI Lab 课程索引</a><a href="https://www.youtube.com/@stanfordonline/playlists">Stanford Online 播放列表</a></footer>
+</main></div>
+<script>
+const raw = `
+CS193T|Thinking with AI: Strategies for Effective and Ethical Human-AI Collaboration|0|通识与编程|零基础入口。用 AI 工具完成实际任务，理解能力边界、评估和工作流。||https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/|2|https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/
+CS106A|Programming Methodology|0|通识与编程|首次写程序选它；资深开发者只需确认会用 Python、NumPy 和虚拟环境。||https://see.stanford.edu/Course/CS106A|2|https://see.stanford.edu/Course/CS106A|SEE 公开视频是 Java 旧版；当代课程使用 Python
+CS106B|Programming Abstractions|0|通识与编程|递归、抽象、数据结构。已有 C++ 和算法经验可以标记完成。|CS106A|https://see.stanford.edu/Course/CS106B|2|https://see.stanford.edu/Course/CS106B
+CS193V|Effective Vibecoding|0|通识与编程|已有基础编程后学 AI 辅助开发、验证和迭代；想做技术主线可继续 CS109。|CS106A|https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/course/course_placement/
+CS107|Computer Organization & Systems|0|通识与编程|C、内存布局与机器级表示。系统方向补底层基础；已有系统编程经验可以跳过。|CS106B|https://cs107.stanford.edu/
+CS103|Mathematical Foundations of Computing|0|数学与统计|集合、逻辑、证明和离散结构；需要补证明能力时读。||https://web.stanford.edu/class/cs103/
+MATH51|Linear Algebra, Multivariable Calculus, and Modern Applications|0|数学与统计|矩阵、正交投影、偏导和梯度。能用 NumPy 复现最小二乘即可先进入 CS229。||https://mathematics.stanford.edu/academics/math-51
+CS109|Introduction to Probability for Computer Scientists|0|数学与统计|条件概率、随机变量、期望和极限定理；优先做作业，生成模型和 RL 都会用到。||https://web.stanford.edu/class/cs109/|2|https://www.youtube.com/watch?v=2MuDZIAzBMY|往届公开视频入口（第 1 讲）
+STATS116|Theory of Probability|0|数学与统计|偏数学推导的概率课；有 CS109 基础后补理论。||
+STATS202|Data Mining and Analysis|1|数学与统计|从应用统计出发，适合想先练回归、分类与模型评估的人。|CS109|https://web.stanford.edu/class/stats202/
+CS129|Applied Machine Learning|1|AI 与机器学习核心|偏应用的机器学习入口；觉得 CS229 数学门槛高时先选。|CS109,MATH51|https://web.stanford.edu/class/cs129/
+CS221|Artificial Intelligence: Principles and Techniques|1|AI 与机器学习核心|搜索、约束、MDP 和概率推理；偏智能决策，计划学 RL 或机器人时优先。|CS109|https://stanford-cs221.github.io/|2|yt:PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2
+CS229|Machine Learning|1|AI 与机器学习核心|回归、分类、学习理论和无监督学习；有编程经验的 AI 初学者建议主修。|CS109,MATH51|https://cs229.stanford.edu/|2|yt:PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU
+CS230|Deep Learning|1|AI 与机器学习核心|神经网络、训练与调参。建议做一个 PyTorch 训练项目，再进入方向课。|CS229|https://cs230.stanford.edu/|2|yt:PLoROMvodv4rNRRGdS0rBbXOUGA0wjdh1X
+CS205L|Continuous Mathematical Methods with an Emphasis on Machine Learning|1|数学与统计|想加深连续数学、数值计算和 ML 数学联系时选。|MATH51|
+EE364A|Convex Optimization I|1|数学与统计|凸性、对偶和优化建模。偏数学和算法，适合 ML 理论或控制方向。|MATH51|https://web.stanford.edu/class/ee364a/|2|https://see.stanford.edu/Course/EE364A
+CS25|Transformers United|2|语言模型与 Agent|研讨式专题，适合快速认识 Transformer 应用与研究议题。|CS230|https://web.stanford.edu/class/cs25/|3|https://web.stanford.edu/class/cs25/|研讨系列，视频按学期与讲次发布
+CS124|From Languages to Information|2|语言模型与 Agent|传统 NLP 与文本检索入门；想理解 n-gram、朴素贝叶斯和检索基础时选。|CS109|https://web.stanford.edu/class/cs124/
+CS224N|Natural Language Processing with Deep Learning|2|语言模型与 Agent|从词表示、序列模型进入注意力、Transformer 与现代 NLP；NLP 主干首选。|CS230|https://web.stanford.edu/class/cs224n/|2|yt:PLoROMvodv4rOaMFbaqxPDoLWjDaRAdP9D
+CME295|Transformers & Large Language Models|2|语言模型与 Agent|集中学 Transformer 和 LLM 的构件、训练与推理；想更快进入 Agent 可走这条线。|CS230|https://cme295.stanford.edu/|2|yt:PLoROMvodv4rObv1FMizXqumgVVdzX4_05
+CS231N|Deep Learning for Computer Vision|2|视觉与生成模型|深度视觉主干，练卷积网络、视觉模型与训练。图像生成方向建议先学。|CS230|https://cs231n.stanford.edu/|2|yt:PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16
+CS148|Introduction to Computer Graphics and Imaging|2|视觉与生成模型|图形学、成像和渲染。准备做神经 3D 时先学，做二维扩散可选修。|MATH51,CS106B|https://web.stanford.edu/class/cs148/
+CS231A|Computer Vision: From 3D Perception to 3D Reconstruction and Beyond|2|视觉与生成模型|三维几何、相机和重建；目标是 3D 视觉时与 CS231N 并行。|MATH51,CS109|https://web.stanford.edu/class/cs231a/
+CS234|Reinforcement Learning|2|强化学习与机器人|价值函数、策略、探索和 RL 算法主线；比 CS221 的 MDP 单元更深入。|CS221,CS229|https://web.stanford.edu/class/cs234/|2|yt:PLoROMvodv4rN4wG6Nk6sNpTEbuOSzdX
+CS238 / AA228|Decision Making under Uncertainty|2|强化学习与机器人|动态决策、MDP、部分可观测问题与规划；偏决策框架。|CS221,CS109|https://aa228.stanford.edu/
+CS123|A Hands-On Introduction to Building AI-Enabled Robots|2|强化学习与机器人|通过动手项目认识机器人系统；适合希望尽早做机器人实验的人。|CS106B|
+CS223A|Introduction to Robotics|2|强化学习与机器人|运动学、动力学和控制；做机器人本体或机械臂时优先。|MATH51|https://see.stanford.edu/Course/CS223A|2|https://see.stanford.edu/Course/CS223A
+CS149|Parallel Computing|2|AI 系统与硬件|并行分解、局部性、CUDA 和 GPU 上的 DNN 执行。做推理优化优先。|CS106B|https://gfxcourses.stanford.edu/cs149/fall25/lecture/|2|https://gfxcourses.stanford.edu/cs149/fall25/lecture/|课程页指向往届公开视频
+CS246|Mining Massive Data Sets|2|图学习、数据与统计|推荐系统、相似性搜索、大规模数据处理；数据系统方向首选。|CS109,CS106B|https://web.stanford.edu/class/cs246/|2|https://www.mmds.org/
+CS224W|Machine Learning with Graphs|2|图学习、数据与统计|图表示、消息传递和 GNN；有关系数据或图模型需求时优先。|CS230|https://web.stanford.edu/class/cs224w/|2|https://www.youtube.com/playlist?list=PLoROMvodv4rPLKxIpqhjhPgdQy7imNkDn
+CS228|Probabilistic Graphical Models: Principles and Techniques|2|图学习、数据与统计|贝叶斯网、马尔可夫网和推断；偏显式概率结构，与 GNN 课程互补。|CS109,CS229|https://ermongroup.github.io/cs228-notes/
+CS229M|Machine Learning Theory|2|理论与责任|泛化、学习理论和证明；想做理论研究时优先。|CS229,CS103|https://web.stanford.edu/class/cs229m/|2|yt:PLoROMvodv4rP8nAmISxFINlGKSK4rbLKh
+CS182|Ethics, Public Policy, and Technological Change|2|理论与责任|用伦理与政策框架分析技术影响，适合与工程课程并行。||
+CS224S|Spoken Language Processing|3|语言模型与 Agent|语音识别、合成和语音交互；做语音产品时选。|CS224N|https://web.stanford.edu/class/cs224s/
+CS224U|Natural Language Understanding|3|语言模型与 Agent|语义理解、实验与推理；已有 NLP 基础、想提高研究和评估能力时选。|CS224N|https://web.stanford.edu/class/cs224u/|2|https://www.youtube.com/playlist?list=PLoROMvodv4rObpMCir6rK_F5_XiwBsJz9
+CS224G|Apps with LLMs Inside / Building & Scaling LLM Applications|3|语言模型与 Agent|用团队冲刺做 LLM 产品，侧重原型、上线和展示；2026 冬季正课未录。|CS224N / CME295|https://web.stanford.edu/class/cs224g/|3|https://web.stanford.edu/class/cs224g/|仅 Demo Day 项目展示
+CS224V|Agentic AI|3|语言模型与 Agent|适合想进一步学习 Agent 的推理、规划、工具与执行策略。|CS224N / CME295|https://web.stanford.edu/class/cs224v/|4
+CS324|Large Language Models|3|语言模型与 Agent|从训练、能力、风险和社会影响看 LLM；2022 归档讲义适合补背景。|CS224N / CME295|https://stanford-cs324.github.io/winter2022/
+CS329Z|Engineering AI Agents|3|语言模型与 Agent|2026 秋季。手写 RAG、工具调用和 agent loop，继续做评估、编排与优化；Agent 工程主选。|CS224N / CME295|https://cs329z.stanford.edu/|3|https://youtu.be/DGI4vucR71w|已核实部分讲次公开，链接为第 1 讲；更多录像见课程日程
+CS236|Deep Generative Models|3|视觉与生成模型|比较 VAE、GAN、流与扩散等生成方法；把课堂模型做成小规模可复现基线。|CS230,CS109|https://deepgenerativemodels.github.io/|2|yt:PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8
+CS348N|Neural Models for 3D Geometry|3|视觉与生成模型|三维内容生成和编辑；适合有三维视觉和深度学习基础后进阶。|CS148,CS231N|https://bulletin.stanford.edu/courses/2233051
+CS224R|Deep Reinforcement Learning|3|强化学习与机器人|神经网络策略、模仿学习等深度 RL 实作；用项目把 CS234 算法落地。|CS234,CS230|https://cs224r.stanford.edu/
+CS237A|Principles of Robot Autonomy I|3|强化学习与机器人|学习自主机器人中的感知、定位、状态估计与规划基础。|CS223A,CS109|https://stanfordasl.github.io/PoRA-I/
+CS237B|Principles of Robot Autonomy II|4|强化学习与机器人|在机器人自治基础上深入学习、决策与系统整合。|CS237A|https://stanfordasl.github.io/PoRA-II/
+CS225A|Experimental Robotics|3|强化学习与机器人|机器人控制和实验实现；需要时按课程设计补实机或仿真经验。|CS223A|
+CS217|Hardware Accelerators for Machine Learning|3|AI 系统与硬件|研究 ML 加速器、硬件数据通路与效率；偏硬件设计的同层选择。|CS149,CS230|https://cs217.stanford.edu/
+CS329S|Machine Learning Systems Design|3|AI 系统与硬件|数据、训练、部署、监控和反馈闭环；想补生产 ML 架构时优先。|CS229|https://stanford-cs329s.github.io/
+CS336|Language Modeling from Scratch|4|AI 系统与硬件|从 tokenizer、Transformer 到 profiling、FlashAttention、分布式训练与推理；系统方向主选。|CS149,CS224N / CME295|https://cs336.stanford.edu/|2|yt:PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_
+CS329T|Trustworthy Machine Learning: Building and evaluating agentic systems|3|语言模型与 Agent|以可靠性和评估驱动 Agent 迭代；想检验任务成功率、失效模式时与 CS329Z 搭配。|CS229,CS230|https://bulletin.stanford.edu/courses/2232261
+CS321M|AI Measurement Science|4|理论与责任|专题学习测量效度、可靠性和基准构建；做模型评估研究时优先。|CS109,MATH51,CS229|https://web.stanford.edu/class/cs321m/
+CS349D|AI Inference Infrastructure|4|AI 系统与硬件|研究推理基础设施、云端部署和复合 AI 系统。做完 CS336 后可从算子扩展到服务架构。|CS149,CS336|https://bulletin.stanford.edu/courses/2196851
+CS329X|Human-Centered LLMs|4|理论与责任|研究 LLM 如何适应人类需求、工作流与社会环境；适合准备读论文和开展课题。|CS224N / CME295|https://web.stanford.edu/class/cs329x/
+CS330|Deep Multi-Task and Meta Learning|4|理论与责任|多任务、少样本、元学习与跨任务迁移；已有深度学习经验后选。|CS230,CS229|https://cs330.stanford.edu/
+CS332|Advanced Survey of Reinforcement Learning|4|强化学习与机器人|通过论文研读深入 RL 研究议题；已有 RL 和研究阅读基础后选。|CS224R|https://cs332.stanford.edu/
+CS239 / AA229|Advanced Topics in Sequential Decision Making|4|强化学习与机器人|高阶序贯决策研讨；想追踪决策与控制研究时学。|CS238|
+EE364B|Convex Optimization II|4|理论与责任|高阶优化算法与大规模问题；适合优化方法研究。|EE364A|https://web.stanford.edu/class/ee364b/
+CS173A|Foundations of Computational Human Genomics|3|专业应用|把统计与序列分析应用到基因组问题，面向计算生物。|CS229,CS109|
+CS271|Artificial Intelligence in Healthcare|3|专业应用|医疗预测、临床任务、验证与部署；面向健康 AI。|CS229|
+`;
+const stages = [
+  ["基础准备","编程、线性代数、概率三块可以并行。工程师优先补数学和 Python 科学计算。"],
+  ["机器学习核心","CS129 偏实作，CS229 偏建模和推导，CS221 偏搜索与决策。CS230 接在机器学习基础之后。"],
+  ["方向入门","想做 LLM 选 CS224N 或 CME295；想做图像选 CS231N；想做系统选 CS149；想做 RL 选 CS234。"],
+  ["进阶实践","Agent 工程选 CS329Z，LLM 产品选 CS224G，生成模型选 CS236，生产架构选 CS329S。"],
+  ["专题与研究","CS336 偏端到端语言模型工程；其余专题偏理论、论文研读或复杂系统，按研究问题选择。"]
+];
+const routes = {
+  all: ["全览 · 工程师入门", "先补数学再学 ML。已有编程基础可直接标记等效课程。核心路线完成后，用左侧菜单继续到具体方向。", "CS109 MATH51 CS229 CS230", []],
+  zero: ["零基础与编程", "从 AI 工具体验开始，再补编程与数学。CS103 适合额外练习逻辑和证明。", "CS193T CS106A CS106B CS109 MATH51 CS229 CS230", []],
+  agent: ["语言模型与 Agent", "CME295 专注 Transformer 与 LLM；CS224N 适合想掌握更完整 NLP 基础的人，两门可任选其一进入 CS329Z。", "CS109 MATH51 CS229 CS230 CME295/CS224N CS329Z", ["语言模型与 Agent"]],
+  systems: ["AI 系统与推理优化", "CS149 先学并行计算，CS336 做模型实现和性能剖析。CS329S 偏生产架构，CS217 偏硬件。", "CS106B CS109 MATH51 CS229 CS230 CS149 CME295/CS224N CS336 CS349D", ["AI 系统与硬件","语言模型与 Agent"]],
+  vision: ["视觉与扩散模型", "CS231N 偏视觉网络，CS231A 偏三维几何。想做扩散模型，优先从 CS231N 接 CS236。", "CS109 MATH51 CS229 CS230 CS231N CS236", ["视觉与生成模型"]],
+  rl: ["强化学习与机器人", "CS234 学 RL 基本算法，CS224R 做深度 RL。偏机器人本体可从 CS223A 开始。", "CS109 MATH51 CS229 CS221 CS230 CS234 CS224R CS332", ["强化学习与机器人"]],
+  data: ["图学习、数据与统计", "GNN 选 CS224W，数据挖掘选 CS246，概率图模型选 CS228。", "CS109 MATH51 CS229 CS230 CS224W", ["图学习、数据与统计"]],
+  theory: ["理论与责任", "想研究泛化先学 CS229M；想研究优化从 EE364A 到 EE364B；人机与社会问题用 CS329X 深入。", "CS109 MATH51 CS103 CS229 CS229M EE364A EE364B", ["理论与责任"]],
+  applied: ["专业应用", "基因组和医疗方向可按具体问题选修，先建立基本建模和评估能力。", "CS109 MATH51 CS229 CS271/CS173A", ["专业应用"]]
+};
+const courses = raw.trim().split('\n').map(line => {
+  const [codes, name, level, group, summary, prerequisites, url, video="0", videoLink="", note=""] = line.split("|");
+  const id = codes.split(" / ")[0];
+  return {id, codes, name, level:Number(level), group, summary, prerequisites: prerequisites ? prerequisites.split(",").map(p=>p.split(" / ")) : [], url:url || "https://explorecourses.stanford.edu/search?q="+encodeURIComponent(id), video, videoLink:videoLink.startsWith("yt:") ? "https://www.youtube.com/playlist?list="+videoLink.slice(3) : videoLink, note};
+});
+const byId = Object.fromEntries(courses.map(c=>[c.id,c]));
+const el = id=>document.getElementById(id);
+const key = "stanford-ai-courses-v1";
+let completed = new Set();
+let savedRoute = "all";
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || "{}");
+  completed = new Set((saved.completed || []).filter(id=>byId[id]));
+  if (Object.hasOwn(routes,saved.route)) savedRoute = saved.route;
+} catch {}
+const videoLabels = {"0":"视频未核实","1":"公开视频","2":"公开系列","3":"公开视频选段","4":"仅校内录像"};
+const esc = value=>String(value).replace(/[&<>"']/g, x=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[x]));
+const save = ()=>{
+  try { localStorage.setItem(key, JSON.stringify({completed:[...completed],route:el("route").value})); }
+  catch { el("persist").textContent = "浏览器限制存储，进度仅保留在本次打开期间。"; }
+};
+function currentTargets(steps, done) {
+  return steps.find(options=>!options.some(id=>done.has(id))) || [];
+}
+function card(c, next, ready) {
+  const done = completed.has(c.id);
+  const reqs = c.prerequisites.map(alternatives=>alternatives.map(id=>esc(id)).join(" 或 ")).join("、");
+  const videoLink = c.videoLink ? '<a href="'+esc(c.videoLink)+'" target="_blank" rel="noopener noreferrer">视频入口 ↗</a>' : '';
+  return '<article id="'+c.id+'" class="card '+(done?'done':next?'next':'')+'"><header><strong class="code">'+esc(c.codes)+'</strong><button class="toggle" type="button" data-id="'+c.id+'" aria-pressed="'+done+'" aria-label="'+esc(c.id+(done?' 撤销完成':' 标记完成'))+'">'+(done?'✓ 已完成':'标记完成')+'</button></header><h4>'+esc(c.name)+'</h4><span class="pill v'+c.video+'">'+videoLabels[c.video]+'</span>'+(next?'<span class="pill n">下一步</span>':ready?'<span class="pill v1">先修已完成</span>':'')+'<p>'+esc(c.summary)+'</p>'+(reqs?'<p class="req">推荐先修 · '+reqs+'</p>':'')+(c.note?'<p class="req">'+esc(c.note)+'</p>':'')+'<div class="links"><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">课程资料 ↗</a>'+videoLink+'</div></article>';
+}
+function render() {
+  const [label, note, sequence, groups] = routes[el("route").value];
+  const steps = sequence.split(" ").map(step=>step.split("/"));
+  const next = currentTargets(steps, completed);
+  const inRoute = new Set(steps.flat());
+  const q = el("query").value.trim().toLowerCase().replace(/\s+/g,"");
+  el("pathTitle").textContent = next.length ? "推荐顺序 · " + label : "已完成推荐路线 · " + label;
+  el("routeNote").textContent = note + " 推荐项可用等效知识标记完成。";
+  el("path").innerHTML = steps.map(options=>{
+    return options.map(id=>'<a class="'+(completed.has(id)?'passed':next.includes(id)?'current':'')+'" href="#'+id+'" data-course-jump="'+id+'">'+id+'</a>').join(" <span>或</span> ");
+  }).join(' <span aria-hidden="true">→</span> ');
+  const visible = courses.filter(c=>
+    (!groups.length || c.level<2 || groups.includes(c.group) || inRoute.has(c.id)) &&
+    (!q || [c.codes,c.name,c.group,c.summary].join("").toLowerCase().replace(/\s+/g,"").includes(q)) &&
+    (!el("videos").checked || ["1","2","3"].includes(c.video)) &&
+    (!el("hide").checked || !completed.has(c.id))
+  );
+  el("count").textContent = completed.size+" / "+courses.length;
+  el("progress").max = courses.length;
+  el("progress").value = completed.size;
+  const unlocked = c => !completed.has(c.id) && c.prerequisites.length > 0 &&
+    c.prerequisites.every(options => options.some(id => completed.has(id)));
+  const sections = stages.map(([name,desc],stage)=>{
+    const list = visible.filter(c=>c.level===stage);
+    if (!list.length) return "";
+    const cards = Object.entries(Object.groupBy(list,c=>c.group)).map(([group,items])=>
+      '<div class="group"><h3>'+group+'</h3><div class="cards">'+items.map(c=>card(c,next.includes(c.id),unlocked(c))).join("")+'</div></div>'
+    ).join("");
+    return '<section class="level" id="stage'+stage+'"><div class="level-head"><h2>'+name+'</h2><p>'+desc+'</p></div>'+cards+'</section>';
+  });
+  el("levels").innerHTML = sections.join("") || '<p class="empty">没有符合当前条件的课程。试试清除搜索或筛选。</p>';
+  el("nav").innerHTML = stages.map(([name],i)=>sections[i]?'<a href="#stage'+i+'">'+name+'</a>':"").join("");
+}
+el("route").innerHTML = Object.entries(routes).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join("");
+el("route").value = savedRoute;
+el("route").addEventListener("change",()=>{save();render()});
+el("query").addEventListener("input",render);
+el("videos").addEventListener("change",render);
+el("hide").addEventListener("change",render);
+el("levels").addEventListener("click",event=>{
+  const button = event.target.closest("button[data-id]");
+  if (!button) return;
+  const id = button.dataset.id;
+  if (completed.has(id)) completed.delete(id);
+  else completed.add(id);
+  save();
+  render();
+  (el(id)?.querySelector("button") || el("hide")).focus({preventScroll:true});
+});
+document.addEventListener("click",event=>{
+  const jump = event.target.closest("[data-course-jump], .hero a[href^='#']");
+  if (!jump) return;
+  const id = jump.getAttribute("href").slice(1);
+  if (!el(id)) {
+    el("query").value = "";
+    el("videos").checked = false;
+    el("hide").checked = false;
+    render();
+    if (!el(id)) { el("route").value="all"; save(); render(); }
+  }
+});
+render();
+</script>
+</html>
