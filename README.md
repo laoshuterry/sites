@@ -4,8 +4,8 @@ FatMouse 的静态网页合集：一个仓库统一管理，每个网页一个�
 
 | 网页 | 文件夹 | 地址 |
 |---|---|---|
-| 斯坦福 AI 学习路线图 | `docs/stanford-ai/` | https://laoshuterry.github.io/sites/stanford-ai/ |
-| 开放 AI 学习路线图 | `docs/ai-roadmap/` | https://laoshuterry.github.io/sites/ai-roadmap/ |
+| 斯坦福 AI 学习路线图 | `docs/stanford-ai/` | https://sites.bigfatrat.com/stanford-ai/ |
+| 开放 AI 学习路线图 | `docs/ai-roadmap/` | https://sites.bigfatrat.com/ai-roadmap/ |
 
 新增网页：在 `docs/` 下新建小写英文文件夹，放入 `index.html`，并在 `docs/index.html` 和本表加一行。
 
