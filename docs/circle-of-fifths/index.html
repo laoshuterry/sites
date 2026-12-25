@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<!--
+  Circle of Fifths 五度圈 (c) by 官大為 - Wiwi Kuan
+
+  Circle of Fifths 五度圈 is licensed under a
+  Creative Commons Attribution-ShareAlike 4.0 International License.
+
+  You should have received a copy of the license along with this
+  work. If not, see <http://creativecommons.org/licenses/by-sa/4.0/>.
+
+  Standalone single-file HTML5 Canvas 2D + pure vector notation edition
+  (zero external libraries, zero raster images).
+-->
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circle of Fifths 五度圈</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f2f2f2;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    }
+    .stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: min(100vw, 100vh);
+      height: min(100vw, 100vh);
+      max-width: 960px;
+      max-height: 960px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .lock-btn {
+      position: absolute;
+      top: 2.375%;
+      left: 2.375%;
+      padding: 6px 12px;
+      font-size: clamp(12px, 1.75vmin, 14px);
+      font-family: inherit;
+      line-height: 1.25;
+      color: #2b2b2b;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(0, 0, 0, 0.22);
+      border-radius: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lock-btn:hover {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.38);
+    }
+    .lock-btn:focus-visible {
+      outline: 2px solid #4c7ea8;
+      outline-offset: 2px;
+    }
+    .lock-btn[aria-pressed="false"] {
+      background: rgba(255, 252, 235, 0.94);
+      border-color: rgba(140, 120, 40, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="canvas-wrap" id="wrap">
+      <canvas id="circleCanvas" width="800" height="800" aria-label="可旋转五度圈互动乐理图"></canvas>
+      <button type="button" id="lockButton" class="lock-btn" aria-pressed="true" title="点击或按空格键切换锁定 / 旋转模式">[已锁定]</button>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Logical drawing space (matches original 800x800 design)
+      const W = 800;
+      const H = 800;
+      const TAU = Math.PI * 2;
+      const PI = Math.PI;
+      const FONT_STACK = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif';
+
+      // Pure vector musical notation paths (unit = 1 staff space)
+      // Origin of clef: center x, G4 line y (2nd line from bottom)
+      // Origin of sharp & flat: horizontal center, pitch line/space y
+      const TREBLE_CLEF_PATH = "M-0.266 2.496C-0.155 2.493 0 2.47 0.114 2.404C0.228 2.338 0.355 2.204 0.43 2.091C0.505 1.978 0.546 1.875 0.572 1.711C0.598 1.547 0.501 1.277 0.589 1.088C0.677 0.899 0.998 0.711 1.109 0.553C1.219 0.395 1.243 0.255 1.265 0.121C1.288 -0.012 1.274 -0.147 1.247 -0.263C1.22 -0.38 1.183 -0.473 1.097 -0.591C1.011 -0.709 0.863 -0.916 0.721 -0.986C0.58 -1.056 0.347 -0.893 0.231 -1.022C0.116 -1.151 0.045 -1.628 0.014 -1.774C0.001 -1.836 0.015 -1.868 0.043 -1.913C0.071 -1.958 0.136 -1.977 0.188 -2.05C0.273 -2.169 0.479 -2.453 0.564 -2.642C0.648 -2.831 0.689 -3.044 0.706 -3.206C0.722 -3.368 0.689 -3.505 0.664 -3.634C0.639 -3.764 0.603 -3.868 0.552 -3.997C0.501 -4.126 0.417 -4.314 0.353 -4.423C0.289 -4.533 0.217 -4.641 0.16 -4.669C0.104 -4.698 0.063 -4.65 0.005 -4.599C-0.061 -4.541 -0.177 -4.408 -0.242 -4.315C-0.307 -4.221 -0.354 -4.123 -0.392 -4.028C-0.43 -3.933 -0.464 -3.871 -0.474 -3.735C-0.487 -3.568 -0.499 -3.267 -0.471 -3.01C-0.443 -2.752 -0.228 -2.422 -0.303 -2.157C-0.378 -1.892 -0.787 -1.59 -0.93 -1.387C-1.068 -1.19 -1.126 -1.048 -1.177 -0.913C-1.229 -0.777 -1.236 -0.67 -1.246 -0.556C-1.256 -0.443 -1.254 -0.336 -1.238 -0.22C-1.221 -0.103 -1.214 0.014 -1.146 0.157C-1.078 0.299 -0.942 0.512 -0.821 0.653C-0.701 0.793 -0.596 0.956 -0.41 1.016C-0.225 1.076 0.18 1.005 0.313 1.019C0.371 1.026 0.396 1.05 0.408 1.107C0.425 1.188 0.424 1.399 0.417 1.518C0.409 1.636 0.399 1.732 0.361 1.833C0.324 1.934 0.253 2.062 0.186 2.137C0.12 2.212 0.051 2.265 -0.044 2.291C-0.139 2.317 -0.296 2.328 -0.396 2.296C-0.497 2.264 -0.572 2.162 -0.658 2.097C-0.57 2.08 -0.461 2.087 -0.389 2.045C-0.316 2.003 -0.242 1.912 -0.213 1.837C-0.184 1.762 -0.19 1.657 -0.213 1.584C-0.235 1.511 -0.303 1.434 -0.352 1.39C-0.401 1.345 -0.46 1.324 -0.513 1.313C-0.566 1.302 -0.624 1.309 -0.677 1.323C-0.731 1.337 -0.792 1.36 -0.84 1.399C-0.888 1.438 -0.947 1.486 -0.973 1.56C-0.999 1.633 -1.022 1.744 -1 1.85C-0.977 1.956 -0.907 2.116 -0.837 2.209C-0.766 2.303 -0.66 2.375 -0.566 2.422C-0.473 2.469 -0.377 2.499 -0.266 2.496ZM0.316 -4.076C0.351 -4.085 0.357 -4.048 0.366 -4.013C0.383 -3.949 0.419 -3.817 0.42 -3.688C0.42 -3.558 0.411 -3.37 0.369 -3.218C0.326 -3.066 0.232 -2.889 0.159 -2.758C0.086 -2.626 -0.027 -2.477 -0.079 -2.414C-0.104 -2.384 -0.131 -2.386 -0.156 -2.372C-0.197 -2.533 -0.262 -2.709 -0.28 -2.865C-0.298 -3.022 -0.302 -3.185 -0.268 -3.33C-0.234 -3.476 -0.134 -3.654 -0.071 -3.756C-0.007 -3.857 0.057 -3.9 0.12 -3.953C0.183 -4.005 0.276 -4.066 0.316 -4.076ZM-0.162 -1.636C-0.142 -1.614 -0.112 -1.607 -0.1 -1.567C-0.071 -1.476 0.003 -1.173 0.014 -1.082C0.019 -1.044 0.002 -1.027 -0.029 -1.01C-0.061 -0.992 -0.126 -1.018 -0.179 -0.974C-0.252 -0.913 -0.407 -0.74 -0.472 -0.64C-0.537 -0.54 -0.559 -0.455 -0.575 -0.363C-0.591 -0.27 -0.586 -0.16 -0.57 -0.074C-0.555 0.012 -0.515 0.098 -0.48 0.163C-0.444 0.229 -0.405 0.277 -0.353 0.328C-0.3 0.379 -0.211 0.453 -0.158 0.477C-0.107 0.501 -0.056 0.491 -0.033 0.476C-0.01 0.46 0.008 0.416 -0.016 0.38C-0.056 0.32 -0.228 0.207 -0.28 0.11C-0.332 0.012 -0.355 -0.12 -0.337 -0.217C-0.318 -0.313 -0.225 -0.421 -0.165 -0.48C-0.105 -0.538 -0.02 -0.563 0.03 -0.574C0.08 -0.585 0.128 -0.598 0.142 -0.548C0.198 -0.34 0.34 0.481 0.379 0.7C0.386 0.741 0.389 0.769 0.376 0.793C0.362 0.817 0.34 0.843 0.297 0.848C0.225 0.858 0.059 0.872 -0.063 0.85C-0.185 0.829 -0.337 0.782 -0.452 0.717C-0.567 0.652 -0.688 0.554 -0.767 0.452C-0.847 0.351 -0.909 0.223 -0.94 0.098C-0.971 -0.027 -0.977 -0.169 -0.956 -0.313C-0.934 -0.457 -0.876 -0.633 -0.806 -0.782C-0.736 -0.93 -0.631 -1.083 -0.526 -1.222C-0.421 -1.362 -0.281 -1.501 -0.162 -1.636ZM0.366 -0.573C0.448 -0.548 0.546 -0.534 0.617 -0.497C0.687 -0.459 0.747 -0.4 0.799 -0.342C0.851 -0.284 0.902 -0.212 0.933 -0.139C0.964 -0.067 0.98 0.032 0.988 0.1C0.996 0.167 0.995 0.21 0.981 0.274C0.966 0.338 0.937 0.423 0.899 0.489C0.861 0.555 0.797 0.631 0.748 0.676C0.699 0.722 0.634 0.763 0.599 0.767C0.564 0.771 0.543 0.743 0.534 0.702C0.492 0.502 0.365 -0.251 0.338 -0.459C0.331 -0.511 0.357 -0.536 0.366 -0.573Z";
+      const SHARP_PATH = "M-0.286 -1.209L-0.201 -1.209L-0.201 1.34L-0.286 1.34ZM0.201 -1.34L0.286 -1.34L0.286 1.209L0.201 1.209ZM-0.487 -0.532L0.487 -0.843L0.487 -0.506L-0.487 -0.195ZM-0.487 0.506L0.487 0.195L0.487 0.532L-0.487 0.843Z";
+      const FLAT_PATH = "M-0.345 -1.806C-0.361 -1.43 -0.35 0.182 -0.346 0.568C-0.346 0.598 -0.333 0.618 -0.323 0.63C-0.314 0.642 -0.302 0.652 -0.287 0.644C-0.207 0.6 0.074 0.433 0.184 0.355C0.293 0.278 0.359 0.201 0.406 0.154C0.444 0.115 0.458 0.092 0.48 0.058C0.502 0.024 0.527 -0.015 0.545 -0.06C0.563 -0.106 0.585 -0.184 0.594 -0.229C0.602 -0.274 0.602 -0.305 0.599 -0.345C0.597 -0.384 0.59 -0.441 0.577 -0.477C0.565 -0.513 0.547 -0.546 0.523 -0.571C0.498 -0.597 0.457 -0.624 0.422 -0.64C0.388 -0.657 0.347 -0.671 0.304 -0.677C0.261 -0.682 0.194 -0.679 0.151 -0.673C0.109 -0.666 0.077 -0.653 0.038 -0.634C-0.002 -0.616 -0.055 -0.585 -0.099 -0.555C-0.142 -0.525 -0.193 -0.478 -0.237 -0.443C-0.24 -0.875 -0.228 -1.59 -0.245 -1.806C-0.249 -1.851 -0.343 -1.851 -0.345 -1.806ZM0.145 -0.43C0.172 -0.418 0.2 -0.393 0.218 -0.368C0.235 -0.343 0.25 -0.303 0.256 -0.273C0.262 -0.243 0.261 -0.211 0.256 -0.178C0.251 -0.144 0.24 -0.1 0.223 -0.062C0.206 -0.023 0.181 0.022 0.15 0.066C0.119 0.11 0.073 0.167 0.027 0.215C-0.018 0.264 -0.095 0.336 -0.136 0.372C-0.177 0.408 -0.203 0.42 -0.234 0.441C-0.235 0.238 -0.247 -0.081 -0.237 -0.201C-0.231 -0.262 -0.196 -0.285 -0.168 -0.318C-0.139 -0.351 -0.092 -0.391 -0.057 -0.411C-0.023 -0.431 0.019 -0.44 0.051 -0.443C0.083 -0.446 0.119 -0.442 0.145 -0.43Z";
+
+      const clefPath2D = new Path2D(TREBLE_CLEF_PATH);
+      const sharpPath2D = new Path2D(SHARP_PATH);
+      const flatPath2D = new Path2D(FLAT_PATH);
+
+      // Ring ratios & labels (exact match with original circleOfFifths.js)
+      const outRatio = 0.8;
+      const outText = [
+        "没有升降", "1 个 #", "2 个 #", "3 个 #", "4 个 #",
+        "7 个 b / 5 个 #", "6 个 b / 6 个 #", "5 个 b / 7 个 #",
+        "4 个 b", "3 个 b", "2 个 b", "1 个 b"
+      ];
+      const outTextSize = W * 0.01875;
+
+      const majorRatio = 0.74;
+      const majorText = ["C", "G", "D", "A", "E", "Cb/B", "Gb/F#", "Db/C#", "Ab", "Eb", "Bb", "F"];
+      const majorTextSize = W * 0.0275;
+
+      const minorRatio = 0.65;
+      const minorText = ["Am", "Em", "Bm", "F#m", "C#m", "Abm/G#m", "Ebm/D#m", "Bbm/A#m", "Fm", "Cm", "Gm", "Dm"];
+      const minorTextSize = W * 0.02125;
+
+      const detailText1 = [
+        "C 大调 ─ A 小调",
+        "G 大调 ─ E 小调",
+        "D 大调 ─ B 小调",
+        "A 大调 ─ F# 小调",
+        "E 大调 ─ C# 小调",
+        "Cb 大调 ─ Ab 小调 / B 大调 ─ G# 小调",
+        "Gb 大调 ─ Eb 小调 / F# 大调 ─ D# 小调",
+        "Db 大调 ─ Bb 小调 / C# 大调 ─ A# 小调",
+        "Ab 大调 ─ F 小调",
+        "Eb 大调 ─ C 小调",
+        "Bb 大调 ─ G 小调",
+        "F 大调 ─ D 小调"
+      ];
+      const detailTextSize = W * 0.0275;
+
+      const coreRatio = 0.57;
+      const ACCI_LABELS = [
+        "Fb", "Cb", "Gb", "Db", "Ab", "Eb", "Bb", "",
+        "F#", "C#", "G#", "D#", "A#", "E#", "B#"
+      ];
+
+      // Staff geometry (unit spacing d matched to original staff.png proportions)
+      const STAFF_Y_MID = H * -0.0291;
+      const STAFF_SPACE = H * 0.0192;
+      const STAFF_LEFT = W * -0.238;
+      const STAFF_RIGHT = W * 0.239;
+      const CLEF_X = W * -0.202;
+      // Half-space offsets from middle line B4 (0 = B4, -1 = C5, -2 = D5, ...)
+      const SHARP_OFFSETS = [-2.0, -0.5, -2.5, -1.0, 0.5, -1.5, 0.0]; // F5 C5 G5 D5 A4 E5 B4
+      const FLAT_OFFSETS = [0.0, -1.5, 0.5, -1.0, 1.0, -0.5, 1.5];   // B4 E5 A4 D5 G4 C5 F4
+
+      // Exact p5.js colorMode(HSB, 100) conversion
+      function hsb(h, s, b) {
+        const hh = (((h % 100) + 100) % 100) / 100 * 6;
+        const ss = Math.max(0, Math.min(100, s)) / 100;
+        const vv = Math.max(0, Math.min(100, b)) / 100;
+        const i = Math.floor(hh);
+        const f = hh - i;
+        const p = vv * (1 - ss);
+        const q = vv * (1 - f * ss);
+        const t = vv * (1 - (1 - f) * ss);
+        let r, g, bl;
+        switch (i % 6) {
+          case 0: r = vv; g = t; bl = p; break;
+          case 1: r = q; g = vv; bl = p; break;
+          case 2: r = p; g = vv; bl = t; break;
+          case 3: r = p; g = q; bl = vv; break;
+          case 4: r = t; g = p; bl = vv; break;
+          case 5: r = vv; g = p; bl = q; break;
+        }
+        return `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(bl * 255)})`;
+      }
+
+      function gray(v) {
+        const c = Math.round(Math.max(0, Math.min(100, v)) / 100 * 255);
+        return `rgb(${c}, ${c}, ${c})`;
+      }
+
+      function mapRange(val, inMin, inMax, outMin, outMax) {
+        return outMin + (outMax - outMin) * ((val - inMin) / (inMax - inMin));
+      }
+
+      function constrain(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      // Exact original color palette
+      const outC1 = hsb(60, 30, 70);
+      const outC2 = hsb(60, 30, 80);
+      const outCH = hsb(60, 30, 100);
+      const outCT = hsb(60, 0, 95);
+      const outCSP = hsb(60, 20, 95);
+      const majorC1 = hsb(80, 30, 80);
+      const majorC2 = hsb(80, 30, 70);
+      const majorCT = hsb(80, 30, 20);
+      const minorC1 = hsb(80, 30, 75);
+      const minorC2 = hsb(80, 30, 65);
+      const minorCT = hsb(80, 10, 90);
+      const bgCol = gray(95);
+
+      // State (initialize pointer at 12 o'clock so C Major / A Minor is highlighted)
+      let mouseX = W / 2;
+      let mouseY = H * 0.15;
+      let mouseDir = 9;
+      let acc = 0;
+      let vel = 0;
+      let angle = -3.5; // 1 = 1/12 TAU, global angle
+      let locked = true;
+      let lastTime = performance.now();
+
+      const canvas = document.getElementById("circleCanvas");
+      const wrap = document.getElementById("wrap");
+      const lockButton = document.getElementById("lockButton");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const rect = wrap.getBoundingClientRect();
+        const cssSize = Math.max(1, Math.min(rect.width, rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const pixelSize = Math.round(cssSize * dpr);
+        if (canvas.width !== pixelSize || canvas.height !== pixelSize) {
+          canvas.width = pixelSize;
+          canvas.height = pixelSize;
+        }
+        const scale = pixelSize / W;
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      }
+
+      function toggleLocked() {
+        locked = !locked;
+        if (locked) {
+          lockButton.textContent = "[已锁定]";
+          lockButton.setAttribute("aria-pressed", "true");
+        } else {
+          lockButton.textContent = "锁定";
+          lockButton.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      function updateMouseAngle() {
+        const dx = mouseX - W / 2;
+        const dy = mouseY - H / 2;
+        const h = Math.atan2(dy, dx); // -PI ~ PI
+        const mapped = mapRange(h, -PI, PI, 6, 18);
+        mouseDir = mapped > 12 ? mapped - 12 : mapped;
+      }
+
+      function highlighted() {
+        let x = mouseDir - angle;
+        while (x < 0) {
+          x += 12;
+        }
+        x = ((x * 10000) % 120000) / 10000;
+        return Math.floor(x);
+      }
+
+      function rotateGlobal(dt) {
+        acc = (mouseX - W / 2) / W;
+        if (Math.abs(acc) > 0.4) {
+          vel += (acc / 70) * dt;
+          vel = constrain(vel, -0.1, 0.1);
+        }
+        if (locked) {
+          vel = 0;
+        } else {
+          vel *= Math.pow(0.9, dt);
+        }
+        angle += vel * dt;
+      }
+
+      function drawPieSlice(radius, a0, a1) {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, radius, a0, a1);
+        ctx.closePath();
+      }
+
+      function drawOuter(ang, hi) {
+        const radius = (W * outRatio) / 2;
+        ctx.strokeStyle = outCSP;
+        ctx.lineWidth = W / 600;
+        for (let i = 0; i < 12; i++) {
+          ctx.fillStyle = (i === hi) ? outCH : ((i % 2 === 0) ? outC1 : outC2);
+          const j = i + ang;
+          drawPieSlice(radius, TAU * (j / 12), TAU * ((j + 1) / 12) - 0.000001);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, radius, 0, TAU);
+        ctx.strokeStyle = gray(20);
+        ctx.stroke();
+      }
+
+      function drawOuterText(ang) {
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `${outTextSize}px ${FONT_STACK}`;
+        ctx.fillStyle = outCT;
+        const ty = -(H * outRatio / 2 * 0.945);
+        for (let i = 0; i < 12; i++) {
+          const j = i + ang + 3.5;
+          ctx.save();
+          ctx.rotate(TAU * (j / 12));
+          ctx.fillText(outText[i], 0, ty);
+          ctx.restore();
+        }
+      }
+
+      function drawMajor(ang) {
+        const radius = (W * majorRatio) / 2;
+        ctx.strokeStyle = gray(90);
+        ctx.lineWidth = 1;
+        for (let i = 0; i < 12; i++) {
+          ctx.fillStyle = (i % 2 === 0) ? majorC1 : majorC2;
+          const j = i + ang;
+          drawPieSlice(radius, TAU * (j / 12), TAU * ((j + 1) / 12) - 0.000001);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      function drawMajorText(ang) {
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `${majorTextSize}px ${FONT_STACK}`;
+        ctx.fillStyle = majorCT;
+        const ty = -(H * majorRatio / 2 * 0.91);
+        for (let i = 0; i < 12; i++) {
+          const j = i + ang + 3.5;
+          ctx.save();
+          ctx.rotate(TAU * (j / 12));
+          ctx.fillText(majorText[i], 0, ty);
+          ctx.restore();
+        }
+      }
+
+      function drawMinor(ang) {
+        const radius = (W * minorRatio) / 2;
+        for (let i = 0; i < 12; i++) {
+          ctx.fillStyle = (i % 2 === 0) ? minorC1 : minorC2;
+          const j = i + ang;
+          drawPieSlice(radius, TAU * (j / 12), TAU * ((j + 1) / 12) - 0.000001);
+          ctx.fill();
+        }
+      }
+
+      function drawMinorText(ang) {
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `${minorTextSize}px ${FONT_STACK}`;
+        ctx.fillStyle = minorCT;
+        const ty = -(H * minorRatio / 2 * 0.91);
+        for (let i = 0; i < 12; i++) {
+          const j = i + ang + 3.5;
+          ctx.save();
+          ctx.rotate(TAU * (j / 12));
+          ctx.fillText(minorText[i], 0, ty);
+          ctx.restore();
+        }
+      }
+
+      function drawVectorStaff() {
+        // 5 crisp horizontal staff lines
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = Math.max(1, W / 560);
+        ctx.lineCap = "butt";
+        ctx.beginPath();
+        for (let line = -2; line <= 2; line++) {
+          const y = STAFF_Y_MID + line * STAFF_SPACE;
+          ctx.moveTo(STAFF_LEFT, y);
+          ctx.lineTo(STAFF_RIGHT, y);
+        }
+        ctx.stroke();
+
+        // Treble clef (centered on G4 line: y = STAFF_Y_MID + STAFF_SPACE)
+        ctx.save();
+        ctx.translate(CLEF_X, STAFF_Y_MID + STAFF_SPACE);
+        ctx.scale(STAFF_SPACE, STAFF_SPACE);
+        ctx.fillStyle = "#111111";
+        ctx.fill(clefPath2D, "evenodd");
+        ctx.restore();
+      }
+
+      function drawKeySig(sig, xStart, sp) {
+        if (sig > 0) {
+          ctx.fillStyle = "#111111";
+          for (let i = 0; i < sig; i++) {
+            const x = xStart + i * sp;
+            const y = STAFF_Y_MID + SHARP_OFFSETS[i] * STAFF_SPACE;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(STAFF_SPACE, STAFF_SPACE);
+            ctx.fill(sharpPath2D);
+            ctx.restore();
+          }
+        } else if (sig < 0) {
+          ctx.fillStyle = "#111111";
+          const count = Math.abs(sig);
+          for (let i = 0; i < count; i++) {
+            const x = xStart + i * sp;
+            const y = STAFF_Y_MID + FLAT_OFFSETS[i] * STAFF_SPACE;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(STAFF_SPACE, STAFF_SPACE);
+            ctx.fill(flatPath2D, "evenodd");
+            ctx.restore();
+          }
+        }
+      }
+
+      function drawEnharmonicDivider() {
+        ctx.strokeStyle = "#111111";
+        ctx.lineWidth = W / 400;
+        ctx.beginPath();
+        ctx.moveTo(W * -0.008, STAFF_Y_MID - 2 * STAFF_SPACE);
+        ctx.lineTo(W * -0.008, STAFF_Y_MID + 2 * STAFF_SPACE);
+        ctx.stroke();
+      }
+
+      function drawSigNumber(s, f) {
+        const sp = 0.024;
+        const w = 0.02 * H;
+        const h = 0.004 * H;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        for (let i = -7; i < 8; i++) {
+          if (i < 0) {
+            ctx.fillStyle = hsb(20, i < f ? 20 : 100, i < f ? 90 : 70);
+          } else if (i > 0) {
+            ctx.fillStyle = hsb(100, i > s ? 20 : 90, i < s ? 90 : 80);
+          } else {
+            ctx.fillStyle = gray(80);
+            ctx.font = `${W / 60}px ${FONT_STACK}`;
+            ctx.fillText("♮", 0, H * 0.14);
+            ctx.fillStyle = gray(60);
+          }
+          ctx.fillRect(sp * i * W - w / 2, H * 0.12 - h / 2, w, h);
+          ctx.font = `${W / 74}px ${FONT_STACK}`;
+          ctx.fillText(ACCI_LABELS[i + 7], sp * i * W, H * 0.138);
+        }
+        ctx.font = `${W / 60}px ${FONT_STACK}`;
+        ctx.fillStyle = gray(55);
+        ctx.fillText(`（${-f} 个降记号 / ${s} 个升记号）`, 0, H * 0.16);
+      }
+
+      function drawCoreDetail(hi) {
+        // Core white circle
+        ctx.beginPath();
+        ctx.arc(0, 0, (W * coreRatio) / 2, 0, TAU);
+        ctx.fillStyle = gray(100);
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = gray(40);
+        ctx.stroke();
+
+        // Key name label
+        ctx.fillStyle = gray(20);
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.font = `${detailTextSize}px ${FONT_STACK}`;
+        ctx.fillText(detailText1[hi], 0, H * 0.08);
+
+        // Vector staff & treble clef
+        drawVectorStaff();
+
+        // Key signature accidentals
+        const sig = hi > 6 ? hi - 12 : hi;
+        const singleX = W * -0.152;
+        const flatX = W * -0.152;
+        const sharpX = W * 0.018;
+        const flatSp = W * 0.0205;
+        const sharpSp = W * 0.0215;
+
+        switch (sig) {
+          case 5:
+            drawEnharmonicDivider();
+            drawKeySig(5, sharpX, sharpSp);
+            drawKeySig(-7, flatX, flatSp);
+            drawSigNumber(5, -7);
+            break;
+          case 6:
+            drawEnharmonicDivider();
+            drawKeySig(6, sharpX, sharpSp);
+            drawKeySig(-6, flatX, flatSp);
+            drawSigNumber(6, -6);
+            break;
+          case -5:
+            drawEnharmonicDivider();
+            drawKeySig(7, sharpX, sharpSp);
+            drawKeySig(-5, flatX, flatSp);
+            drawSigNumber(7, -5);
+            break;
+          default:
+            drawKeySig(sig, singleX, sig < 0 ? flatSp : sharpSp);
+            drawSigNumber(sig > 0 ? sig : 0, sig < 0 ? sig : 0);
+        }
+      }
+
+      function render(now) {
+        const dt = Math.min((now - lastTime) / (1000 / 60), 2);
+        lastTime = now;
+
+        ctx.fillStyle = bgCol;
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+
+        updateMouseAngle();
+        rotateGlobal(dt);
+        const hi = highlighted();
+
+        drawOuter(angle, hi);
+        drawOuterText(angle);
+        drawMajor(angle);
+        drawMajorText(angle);
+        drawMinor(angle);
+        drawMinorText(angle);
+        drawCoreDetail(hi);
+
+        ctx.restore();
+        requestAnimationFrame(render);
+      }
+
+      // Events
+      lockButton.addEventListener("click", toggleLocked);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && document.activeElement !== lockButton) {
+          e.preventDefault();
+          toggleLocked();
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          mouseX = ((e.clientX - rect.left) / rect.width) * W;
+          mouseY = ((e.clientY - rect.top) / rect.height) * H;
+        }
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          mouseX = ((e.clientX - rect.left) / rect.width) * W;
+          mouseY = ((e.clientY - rect.top) / rect.height) * H;
+        }
+      });
+
+      window.addEventListener("resize", resizeCanvas);
+
+      // Start
+      resizeCanvas();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
