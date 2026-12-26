@@ -5,28 +5,34 @@
 <meta name="description" content="从零开始的斯坦福 AI 课程地图，含公开课视频、推荐先修和学习进度。">
 <style>
 :root{--paper:#f7f5f0;--ink:#231d1c;--muted:#655b56;--red:#881c28;--line:#e3dbd2;--white:#fffdfa;--live:#31634f}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Inter","PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--red);text-underline-offset:4px}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #286b8b;outline-offset:3px}.wrap{max-width:1220px;margin:auto;padding:0 28px}.hero{background:#2e1018;color:#fff4e7;border-bottom:5px solid #ba4e55}.hero .wrap{padding-top:46px;padding-bottom:42px}.kicker{color:#f1aaa9;font-weight:750;letter-spacing:.13em;font-size:.78rem}.hero h1{font:700 clamp(2.15rem,6vw,4.6rem)/1.13 Georgia,"Songti SC",serif;margin:13px 0 14px}.hero p{max-width:650px;margin:0;color:#eed9d5}.hero a{color:#ffe5c6}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:38px;padding-top:29px}.sidebar{min-width:0}.panel{position:sticky;top:16px;background:var(--white);padding:19px;border:1px solid var(--line);border-radius:14px}.panel label{display:block;font-size:.85rem;font-weight:700;margin-top:12px}.panel input[type=search],.panel select{width:100%;background:white;border:1px solid #baaea4;border-radius:7px;padding:8px;margin-top:3px}.panel .check{display:flex;align-items:center;gap:7px;font-weight:500}.panel nav{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}.panel nav a{display:block;font-size:.86rem;padding:3px 0;text-decoration:none}.panel progress{width:100%;accent-color:var(--red)}.panel small{display:block;color:var(--muted)}.pathbox{background:#f1e5e2;border:1px solid #e2cbc6;border-radius:13px;padding:16px 18px;margin-bottom:1.6rem}.pathbox h2{font-size:1rem;margin:0 0 6px}.path{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center}.path a{text-decoration:none;font-weight:700}.path .passed{text-decoration:line-through;color:#6b6059}.path .current{padding:2px 8px;background:var(--red);border-radius:5px;color:white}.pathbox p{margin:8px 0 0;color:#574b47;font-size:.86rem}.level{border-left:2px solid #d9c8bf;padding-left:22px;margin:0 0 34px;scroll-margin:20px}.level-head{position:relative}.level-head::before{position:absolute;content:"";width:12px;height:12px;background:var(--red);border:3px solid var(--paper);border-radius:50%;left:-32px;top:6px}.level h2{font:700 1.65rem Georgia,"Songti SC",serif;margin:0 0 4px}.level-head p{color:var(--muted);margin:0 0 12px}.group h3{font-size:.87rem;color:var(--red);margin:18px 0 8px;letter-spacing:.035em}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px 13px;scroll-margin:18px;min-width:0}.card.next{border-color:#9b3540;box-shadow:inset 3px 0 #9b3540;background:#fff9f4}.card.done{background:#ebe8e4;border-color:#d6cfca;color:#635d59}.card.done strong,.card.done h4{text-decoration:line-through}.card header{display:flex;justify-content:space-between;gap:8px;align-items:start}.code{font:750 .92rem ui-monospace,monospace;color:var(--red)}.done .code{color:#625854}.card h4{font-size:.94rem;margin:4px 0 2px;line-height:1.36}.card p{font-size:.84rem;margin:5px 0;color:var(--muted)}.card .req{font-size:.76rem}.pill{display:inline-block;background:#eae5df;color:#4d4642;border-radius:5px;font-size:.72rem;padding:1px 5px;margin:2px 4px 0 0}.pill.v1,.pill.v2{background:#e1eee5;color:#235541}.pill.v3{background:#f4e7c9;color:#654806}.pill.n{background:#f0dadd;color:#7d1c28}.toggle{white-space:nowrap;background:white;border:1px solid #bcb0a8;border-radius:6px;font-size:.74rem;padding:3px 7px}.toggle[aria-pressed=true]{background:#e2ddd7}.links{font-size:.76rem;display:flex;flex-wrap:wrap;gap:12px;margin-top:7px}.foot{border-top:1px solid var(--line);padding:17px 0 38px;color:var(--muted);font-size:.84rem}.foot p{margin:0 0 7px}.foot a{margin-right:13px}.empty{padding:1rem;background:white;border-radius:10px}@media(max-width:890px){.layout{gap:20px;grid-template-columns:205px minmax(0,1fr)}.cards{grid-template-columns:1fr}}@media(max-width:650px){.wrap{padding-left:17px;padding-right:17px}.layout{display:block}.panel{position:static;margin-bottom:17px}.panel nav{display:none}.hero .wrap{padding-top:29px;padding-bottom:28px}.level{padding-left:16px}.level-head::before{left:-26px}.cards{grid-template-columns:1fr}}
+ 
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#2e1018,#601c29)}.hero .wrap{position:relative;padding-block:34px}.hero h1{font-size:clamp(30px,4vw,54px)}.hero svg{position:absolute;width:31%;right:2%;top:0;height:100%;opacity:.75}.hero p{width:67%}.panel{max-height:calc(100vh - 32px);overflow:auto}.panel .check{margin-top:6px}.tools{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}.tools button,.star,.state{background:#fffdfa;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:13px}.star{font-size:18px;line-height:1;color:var(--red)}.state{max-width:120px}.card header{align-items:center;flex-wrap:wrap}.code{margin-right:auto}.cards{gap:14px;align-items:start}.card{padding:16px;overflow-wrap:anywhere}.card h4{margin:10px 0 6px;font-size:16px}.card p{font-size:14px}.card details{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}.links a,summary{font-size:13px;font-weight:600;color:var(--red);cursor:pointer}.links a{text-decoration:none}.links a:hover{text-decoration:underline}.pathbox{padding:20px;background:#f3e8e4}.pathbox h2{font-size:19px}.path a{background:#fffaf6;border-radius:5px;padding:3px 8px;font:600 14px/1.6 monospace}.path .current{background:var(--red)}#metrics{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #ddc9c0;margin-top:14px;padding-top:10px;color:#71212a;font-size:13px;font-weight:bold}#results{color:var(--muted);font-size:14px;margin-bottom:16px}.card:target{outline:2px solid var(--red)}.card small{color:var(--muted)}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#35111a;color:white;padding:9px 16px;border-radius:8px;z-index:5}#msg:empty{display:none}input{accent-color:var(--red)}@media(max-width:800px){.hero svg{display:none}.hero p{width:auto}}@media(max-width:650px){.panel{max-height:none}.panel nav{display:flex;flex-wrap:wrap;gap:8px}.level{padding-left:14px}.level-head:before{left:-24px}.pathbox{padding:14px}.card{padding:12px}}
 </style>
-<header class="hero"><div class="wrap"><div class="kicker">STANFORD · AI COURSE ROADMAP</div><h1>斯坦福 AI 学习路线图</h1><p>从零基础、数学与机器学习，到 Agent、模型系统和研究专题。对已有编程经验的学习者，建议从 <a href="#CS109">CS109</a> 和 <a href="#MATH51">MATH51</a> 查缺补漏，再进入 CS229。想先体验 AI 工具，可以从 CS193T 开始。</p></div></header>
+<header class="hero"><div class="wrap"><div class="kicker">STANFORD　/　AI COURSE ROADMAP　 02
+<svg viewBox="0 0 340 190" aria-hidden="true" fill="none" stroke="#edb397" stroke-width=".85"><path d="M10 142 C100 180 106 -80 191 75 S290 165 335 65"/><path d="M10 138 C100 174 106 -70 191 79 S290 158 335 67"/><path d="M10 134 C100 168 106 -60 191 83 S290 151 335 69"/><path d="M10 130 C100 162 106 -50 191 87 S290 144 335 71"/><path d="M10 126 C100 156 106 -40 191 91 S290 137 335 73"/><path d="M10 122 C100 150 106 -30 191 95 S290 130 335 75"/><path d="M10 118 C100 144 106 -20 191 99 S290 123 335 77"/><path d="M10 114 C100 138 106 -10 191 103 S290 116 335 79"/><path d="M10 110 C100 132 106 0 191 107 S290 109 335 81"/><path d="M10 106 C100 126 106 10 191 111 S290 102 335 83"/><path d="M10 102 C100 120 106 20 191 115 S290 95 335 85"/><path d="M10 98 C100 114 106 30 191 119 S290 88 335 87"/><path d="M10 94 C100 108 106 40 191 123 S290 81 335 89"/><path d="M10 90 C100 102 106 50 191 127 S290 74 335 91"/><path d="M10 86 C100 96 106 60 191 131 S290 67 335 93"/><path d="M10 82 C100 90 106 70 191 135 S290 60 335 95"/><path d="M10 78 C100 84 106 80 191 139 S290 53 335 97"/><path d="M10 74 C100 78 106 90 191 143 S290 46 335 99"/><path d="M10 70 C100 72 106 100 191 147 S290 39 335 101"/><path d="M10 66 C100 66 106 110 191 151 S290 32 335 103"/><path d="M10 62 C100 60 106 120 191 155 S290 25 335 105"/><path d="M10 58 C100 54 106 130 191 159 S290 18 335 107"/><path d="M10 54 C100 48 106 140 191 163 S290 11 335 109"/><path d="M10 50 C100 42 106 150 191 167 S290 4 335 111"/><path d="M10 46 C100 36 106 160 191 171 S290 -3 335 113"/></svg></div><h1>斯坦福 AI 学习路线图</h1><p>有编程经验可以先用 <a href="#CS109">CS109</a> 和 <a href="#MATH51">MATH51</a> 检查数学基础，再学机器学习。想从项目入手，试试「AI 系统工程与生成模型」。</p><div style="margin-top:15px;color:#ecc6b9;font-size:13px" id="stats"></div></div></header>
 <div class="wrap layout">
 <aside class="sidebar"><div class="panel">
 <strong>学习进度</strong> <span id="count" aria-live="polite"></span><progress id="progress" value="0" max="1" aria-label="课程完成比例"></progress><small id="persist">进度保存于当前浏览器。</small>
 <label for="route">学习路线</label><select id="route"></select>
 <label for="query">找课程</label><input id="query" type="search" placeholder="如 CS329Z、扩散、概率">
-<label class="check"><input id="videos" type="checkbox"> 只看有公开视频的课程</label>
+<label for="videos">视频资源</label><select id="videos"><option value="">全部资源</option><option value="public">有公开正课</option><option value="2">公开系列（含往届）</option><option value="3">部分讲次</option><option value="5">项目展示</option><option value="4">仅校内录像</option><option value="0">视频未核实</option></select>
+<label for="filter">学习状态</label><select id="filter"></select>
+<label class="check"><input type="checkbox" id="only">只看路线推荐课</label><label class="check"><input type="checkbox" id="fav">只看收藏</label>
 <label class="check"><input id="hide" type="checkbox"> 隐藏已完成课程</label>
-<nav id="nav" aria-label="学习阶段"></nav>
+<div class="tools"><button id="reset">重置筛选</button><button id="out">导出</button><button id="imp">导入</button></div><input hidden type="file" id="file" accept=".json"><small>导入会合并记录。更换设备或浏览器前请导出进度。</small><nav id="nav" aria-label="学习阶段"></nav>
 </div></aside>
-<main><section class="pathbox"><h2 id="pathTitle"></h2><div id="path" class="path"></div><p id="routeNote"></p></section><div id="levels"></div>
-<footer class="foot"><p>课程与可查视频截至 2026-11-15。层级、路线和卡片上的先修是自学建议，官方注册要求和各学期开课状态以课程页面为准。跨系同一门课合并计数。公开视频可以来自往届；选段可能只涵盖部分讲次、专题或项目展示。「未核实」表示暂未验证公开正课录像。</p><a href="https://bulletin.stanford.edu/programs/CS-MS">Stanford MS CS 目录</a><a href="https://explorecourses.stanford.edu/">ExploreCourses</a><a href="https://ai.stanford.edu/stanford-ai-courses/">Stanford AI Lab 课程索引</a><a href="https://www.youtube.com/@stanfordonline/playlists">Stanford Online 播放列表</a></footer>
+<main><section class="pathbox"><h2 id="pathTitle"></h2><div id="path" class="path"></div><p id="routeNote"></p><div id="metrics"></div></section><div id="results"></div><div id="msg" role="status"></div><div id="levels"></div>
+<footer class="foot"><p>V2.0 · 2026-12-26。基础资料沿用 2026-11-15 版，本次更新部分课程入口，未逐讲验证播放。公开系列不保证覆盖当季所有讲次。教材与验收任务为自学建议，评分、证书及校内资源权限未核实。算力、API 和纸质书可能另收费。离线可查目录和记录进度，外部资料需联网。层级、路线和卡片上的先修是自学建议，官方注册要求和各学期开课状态以课程页面为准。跨系同一门课合并计数。公开视频可以来自往届；选段可能只涵盖部分讲次、专题或项目展示。「未核实」表示暂未验证公开正课录像。</p><a href="https://bulletin.stanford.edu/programs/CS-MS">Stanford MS CS 目录</a><a href="https://explorecourses.stanford.edu/">ExploreCourses</a><a href="https://ai.stanford.edu/stanford-ai-courses/">Stanford AI Lab 课程索引</a><a href="https://www.youtube.com/@stanfordonline/playlists">Stanford Online 播放列表</a></footer>
 </main></div>
 <script>
 const raw = `
 CS193T|Thinking with AI: Strategies for Effective and Ethical Human-AI Collaboration|0|通识与编程|零基础入口。用 AI 工具完成实际任务，理解能力边界、评估和工作流。||https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/|2|https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/
-CS106A|Programming Methodology|0|通识与编程|首次写程序选它；资深开发者只需确认会用 Python、NumPy 和虚拟环境。||https://see.stanford.edu/Course/CS106A|2|https://see.stanford.edu/Course/CS106A|SEE 公开视频是 Java 旧版；当代课程使用 Python
+CS106A|Programming Methodology|0|通识与编程|首次写程序选它；资深开发者只需确认会用 Python、NumPy 和虚拟环境。||https://web.stanford.edu/class/cs106a/|2|https://see.stanford.edu/Course/CS106A|SEE 公开视频是 Java 旧版；当代课程使用 Python
 CS106B|Programming Abstractions|0|通识与编程|递归、抽象、数据结构。已有 C++ 和算法经验可以标记完成。|CS106A|https://see.stanford.edu/Course/CS106B|2|https://see.stanford.edu/Course/CS106B
 CS193V|Effective Vibecoding|0|通识与编程|已有基础编程后学 AI 辅助开发、验证和迭代；想做技术主线可继续 CS109。|CS106A|https://web.stanford.edu/class/archive/cs/cs193t/cs193t.1272/course/course_placement/
 CS107|Computer Organization & Systems|0|通识与编程|C、内存布局与机器级表示。系统方向补底层基础；已有系统编程经验可以跳过。|CS106B|https://cs107.stanford.edu/
 CS103|Mathematical Foundations of Computing|0|数学与统计|集合、逻辑、证明和离散结构；需要补证明能力时读。||https://web.stanford.edu/class/cs103/
+ENGR108|Introduction to Matrix Methods|0|数学与统计|用向量、矩阵和最小二乘解决数据拟合问题。可与 CS109 并行，再用 MATH51 补偏导和梯度。||https://web.stanford.edu/class/engr108/
 MATH51|Linear Algebra, Multivariable Calculus, and Modern Applications|0|数学与统计|矩阵、正交投影、偏导和梯度。能用 NumPy 复现最小二乘即可先进入 CS229。||https://mathematics.stanford.edu/academics/math-51
 CS109|Introduction to Probability for Computer Scientists|0|数学与统计|条件概率、随机变量、期望和极限定理；优先做作业，生成模型和 RL 都会用到。||https://web.stanford.edu/class/cs109/|2|https://www.youtube.com/watch?v=2MuDZIAzBMY|往届公开视频入口（第 1 讲）
 STATS116|Theory of Probability|0|数学与统计|偏数学推导的概率课；有 CS109 基础后补理论。||
@@ -66,6 +72,8 @@ CS224R|Deep Reinforcement Learning|3|强化学习与机器人|神经网络策略
 CS237A|Principles of Robot Autonomy I|3|强化学习与机器人|学习自主机器人中的感知、定位、状态估计与规划基础。|CS223A,CS109|https://stanfordasl.github.io/PoRA-I/
 CS237B|Principles of Robot Autonomy II|4|强化学习与机器人|在机器人自治基础上深入学习、决策与系统整合。|CS237A|https://stanfordasl.github.io/PoRA-II/
 CS225A|Experimental Robotics|3|强化学习与机器人|机器人控制和实验实现；需要时按课程设计补实机或仿真经验。|CS223A|
+CS244B|Distributed Systems|3|AI 系统与硬件|从多机通信、一致性和容错理解集群。CS149 侧重单机并行，本课补充跨节点协作。|CS107|https://bulletin.stanford.edu/courses/cs-244b
+CS236G|Generative Adversarial Networks|4|视觉与生成模型|历史专题选修。观察生成器与判别器的训练动态，主攻扩散模型可跳过。|CS236|https://bulletin.stanford.edu/courses/cs-236g
 CS217|Hardware Accelerators for Machine Learning|3|AI 系统与硬件|研究 ML 加速器、硬件数据通路与效率；偏硬件设计的同层选择。|CS149,CS230|https://cs217.stanford.edu/
 CS329S|Machine Learning Systems Design|3|AI 系统与硬件|数据、训练、部署、监控和反馈闭环；想补生产 ML 架构时优先。|CS229|https://stanford-cs329s.github.io/
 CS336|Language Modeling from Scratch|4|AI 系统与硬件|从 tokenizer、Transformer 到 profiling、FlashAttention、分布式训练与推理；系统方向主选。|CS149,CS224N / CME295|https://cs336.stanford.edu/|2|yt:PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_
@@ -89,6 +97,9 @@ const stages = [
 ];
 const routes = {
   all: ["全览 · 工程师入门", "先补数学再学 ML。已有编程基础可直接标记等效课程。核心路线完成后，用左侧菜单继续到具体方向。", "CS109 MATH51 CS229 CS230", []],
+  hybrid:["AI 系统工程与生成模型","视觉与系统两部分可并行。先得到单卡扩散模型基线，再测多进程通信开销。CS336 可选读系统章节。","CS109 ENGR108 MATH51 CS229 CS230 CS231N CS236 CS149 CS107 CS244B CS224N/CME295 CS336 CS329S",[]],
+  gpu:["GPU / CUDA 与 AI Infra","熟悉 C++ 可标记等效基础。先练 CUDA 算子，再做并行训练和推理测量。操作系统、网络可按需补习。","CS106B CS107 CS149 CS109 MATH51 CS229 CS230 CS217 CS244B CME295/CS224N CS336 CS349D",[]],
+  open:["公开视频自学","请自行补齐线代和微积分。学完核心后选一个方向，视觉、语言、强化学习和图学习任选其一。仅收录有系列入口的课程，含往届。","CS109 CS221 CS229 CS230 CS231N/CS224N/CME295/CS234/CS224W",[]],
   zero: ["零基础与编程", "从 AI 工具体验开始，再补编程与数学。CS103 适合额外练习逻辑和证明。", "CS193T CS106A CS106B CS109 MATH51 CS229 CS230", []],
   agent: ["语言模型与 Agent", "CME295 专注 Transformer 与 LLM；CS224N 适合想掌握更完整 NLP 基础的人，两门可任选其一进入 CS329Z。", "CS109 MATH51 CS229 CS230 CME295/CS224N CS329Z", ["语言模型与 Agent"]],
   systems: ["AI 系统与推理优化", "CS149 先学并行计算，CS336 做模型实现和性能剖析。CS329S 偏生产架构，CS217 偏硬件。", "CS106B CS109 MATH51 CS229 CS230 CS149 CME295/CS224N CS336 CS349D", ["AI 系统与硬件","语言模型与 Agent"]],
@@ -105,44 +116,68 @@ const courses = raw.trim().split('\n').map(line => {
 });
 const byId = Object.fromEntries(courses.map(c=>[c.id,c]));
 const el = id=>document.getElementById(id);
-const key = "stanford-ai-courses-v1";
-let completed = new Set();
-let savedRoute = "all";
-try {
-  const saved = JSON.parse(localStorage.getItem(key) || "{}");
-  completed = new Set((saved.completed || []).filter(id=>byId[id]));
-  if (Object.hasOwn(routes,saved.route)) savedRoute = saved.route;
-} catch {}
-const videoLabels = {"0":"视频未核实","1":"公开视频","2":"公开系列","3":"公开视频选段","4":"仅校内录像"};
+const key="stanford-ai-roadmap-v2",states=["未开始","学习中","已完成","已掌握等效知识","暂时跳过"],statusMap={},stars=new Set(),projects=new Set(),completed=new Set();
+const work={
+ENGR108:["Introduction to Applied Linear Algebra · Boyd & Vandenberghe","用 NumPy 求解最小二乘问题，对比训练与验证残差。","https://web.stanford.edu/~boyd/vmls/"],
+CS109:["Probability for Computer Scientists · Chris Piech","模拟一万次条件概率实验，比较理论值与模拟值。","https://probabilitycoders.stanford.edu/"],
+CS221:["Artificial Intelligence: A Modern Approach · Russell & Norvig","用同一地图比较一致代价搜索和 A* 的路径长度及展开节点数。"],
+CS229:["Mathematics for Machine Learning · Deisenroth 等 / An Introduction to Statistical Learning","手写逻辑回归，用有限差分检查梯度并报告验证集误差。","https://mml-book.github.io/"],
+CS230:["Deep Learning · Goodfellow 等 / 动手学深度学习","使用 PyTorch 训练 MLP 和 CNN，用学习曲线解释过拟合。","https://zh.d2l.ai/"],
+CS224N:["Speech and Language Processing · Jurafsky & Martin","实现带掩码的注意力层，用小样本验证未来词不会影响当前预测。","https://web.stanford.edu/~jurafsky/slp3/"],
+CS231N:["Computer Vision: Algorithms and Applications · Szeliski","在 CIFAR-10 上训练小型 ResNet，按类别分析误判。","https://szeliski.org/Book/"],
+CS236:["Understanding Deep Learning · Simon Prince","用小型 DDPM 生成手写数字，固定随机种子比较两种采样步数。","https://udlbook.github.io/udlbook/"],
+CS234:["Reinforcement Learning: An Introduction · Sutton & Barto","用 DQN 完成 CartPole，报告三次独立训练的回报曲线。"],
+CS224W:["Graph Representation Learning · Hamilton","实现两层 GCN，与无图结构的 MLP 比较节点分类准确率。"],
+CS149:["Programming Massively Parallel Processors · Hwu 等","实现 CUDA 分块矩阵乘法，核对误差，比较访存量与吞吐。"],
+EE364A:["Convex Optimization · Boyd & Vandenberghe","求解带约束的最小二乘问题，说明约束如何改变最优解。","https://web.stanford.edu/~boyd/cvxbook/"],
+CS329S:["Designing Machine Learning Systems · Chip Huyen","上线本地推理服务，记录 P95 延迟并演练模型回滚。"],
+CS244B:["Designing Data-Intensive Applications · Martin Kleppmann","在本机用两个进程模拟工作节点，记录超时重试时如何避免重复汇总。"],
+CS336:["2026 课程代码与作业","训练微型 GPT，记录峰值显存、吞吐及最慢的三个算子。","https://cs336.stanford.edu/"],
+CS329Z:["论文讲解与案例","搭建带工具调用的 Agent，用 20 个固定问题统计成功率、耗时和失败类型。","https://cs329z.stanford.edu/paper-videos.html"],
+CS349D:["推理服务实验","固定模型和请求集，比较不同批大小下的首字延迟与吞吐量。"],
+CME295:["Transformer 实验","手写多头注意力，与框架实现比较输出和梯度。"],
+CS224R:["深度强化学习实验","在相同环境下对比行为克隆与强化学习策略的平均回报。"],
+CS236G:["GAN 实验","固定潜变量，保存不同轮次的样本并检查模式坍塌。"]};
+const more={CS106A:"Python 课程资料与 Java 录像分属不同版本。",CS109:"课程主页含 Python Review 和第 24 讲扩散模型。",CS336:"2026 春季日程：第 5–8 讲 GPU、Triton 和并行计算，第 10 讲推理。查看 Assignment 2。",CS329Z:"2026 秋季日程含 SWE-bench、安全、编程智能体、HW1 和 HW2。",CS231N:"2024 第 13 讲补充扩散模型，作业请按学期选取。",CS236:"往届视频与当前讲义的扩散内容可能不同，可对照 CS231N 讲义。",CS129:"偏应用，可在 CS229 前选修。",CS221:"和 CS229 可以并行。",CS224N:"与 CME295 有重合，路线中二选一即可。",CS224V:"偏原理，工程实践可搭配 CS329Z。",CS217:"硬件设计与 CS149 的软件并行互补。"};
+for(const [id,year] of Object.entries({CS224R:"2025 春季",CS330:"2022 秋季",EE364B:"SEE 往届"})){
+ const c=byId[id];c.video="2";c.videoLink=id==="EE364B"?"https://see.stanford.edu/Course/EE364B":c.url;c.note=year+" · 在视频入口查看 "+(id==="EE364B"?"Lecture 列表":"Lecture Videos") }
+byId.CS224G.video="5";
+const videoLabels=["视频未核实","公开视频","公开系列","部分讲次","仅校内录像","项目展示"];
 const esc = value=>String(value).replace(/[&<>"']/g, x=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[x]));
-const save = ()=>{
-  try { localStorage.setItem(key, JSON.stringify({completed:[...completed],route:el("route").value})); }
-  catch { el("persist").textContent = "浏览器限制存储，进度仅保留在本次打开期间。"; }
-};
-function currentTargets(steps, done) {
-  return steps.find(options=>!options.some(id=>done.has(id))) || [];
-}
-function card(c, next, ready) {
-  const done = completed.has(c.id);
-  const reqs = c.prerequisites.map(alternatives=>alternatives.map(id=>esc(id)).join(" 或 ")).join("、");
-  const videoLink = c.videoLink ? '<a href="'+esc(c.videoLink)+'" target="_blank" rel="noopener noreferrer">视频入口 ↗</a>' : '';
-  return '<article id="'+c.id+'" class="card '+(done?'done':next?'next':'')+'"><header><strong class="code">'+esc(c.codes)+'</strong><button class="toggle" type="button" data-id="'+c.id+'" aria-pressed="'+done+'" aria-label="'+esc(c.id+(done?' 撤销完成':' 标记完成'))+'">'+(done?'✓ 已完成':'标记完成')+'</button></header><h4>'+esc(c.name)+'</h4><span class="pill v'+c.video+'">'+videoLabels[c.video]+'</span>'+(next?'<span class="pill n">下一步</span>':ready?'<span class="pill v1">先修已完成</span>':'')+'<p>'+esc(c.summary)+'</p>'+(reqs?'<p class="req">推荐先修 · '+reqs+'</p>':'')+(c.note?'<p class="req">'+esc(c.note)+'</p>':'')+'<div class="links"><a href="'+esc(c.url)+'" target="_blank" rel="noopener noreferrer">课程资料 ↗</a>'+videoLink+'</div></article>';
-}
+
+let timer;function tell(x){el("msg").textContent=x;clearTimeout(timer);timer=setTimeout(()=>el("msg").textContent="",3600)}
+function snapshot(){return {schema:2,route:el("route").value,completed:[...completed],states:statusMap,stars:[...stars],projects:[...projects],time:new Date().toISOString()}}
+function save(){try{localStorage.setItem(key,JSON.stringify(snapshot()))}catch{el("persist").textContent="存储不可用，请导出进度。"}}
+function merge(d){
+if(!d||![undefined,1,2].includes(d.schema)||!Array.isArray(d.completed)||![d.completed,d.stars??[],d.projects??[]].every(a=>Array.isArray(a)&&a.every(x=>typeof x==="string")))throw Error();
+for(const {id} of courses){
+let v=d.states?.[id];if(d.completed.includes(id)&&v!==3)v=2;
+if(Number.isInteger(v)&&states[v]&&!completed.has(id)&&(!statusMap[id]||[2,3].includes(v)))statusMap[id]=v;
+if([2,3].includes(statusMap[id]))completed.add(id);
+if(d.stars?.includes(id))stars.add(id);if(work[id]&&d.projects?.includes(id))projects.add(id)}
+if(typeof d.route==="string"&&Object.hasOwn(routes,d.route))el("route").value=d.route}
+function link(u,t){return '<a rel="noopener noreferrer" target="_blank" href="'+esc(u)+'">'+esc(t)+' ↗</a>'}
+function options(v){return states.map((x,i)=>'<option value="'+i+'" '+(v===i?'selected':'')+'>'+x+'</option>').join("")}
+function card(c,next,ready){
+const {id}=c,w=work[id],done=completed.has(id),req=c.prerequisites.map(a=>a.join(" 或 ")).join("、");
+return '<article class="card '+(done?'done':next?'next':'')+'" id="'+id+'"><header><strong class="code">'+esc(c.codes)+'</strong><button class="star" aria-label="收藏 '+id+'" aria-pressed="'+stars.has(id)+'" data-star="'+id+'">'+(stars.has(id)?'★':'☆')+'</button><select class="state" aria-label="'+id+' 学习状态" data-state="'+id+'">'+options(statusMap[id]||0)+'</select></header><h4>'+esc(c.name)+'</h4><span class="pill v'+c.video+'">'+videoLabels[c.video]+'</span>'+(next?'<span class="pill n">下一步</span>':ready?'<span class="pill v1">先修已完成</span>':'')+(c.video==="2"?'<span class="pill">'+({CS224R:"2025 春",CS330:"2022 秋",CS106A:"往届 Java",EE364B:"SEE 往届"}[id]||"学期见链接")+'</span>':'')+'<p>'+esc(c.summary)+'</p>'+(req?'<p class="req">推荐先修 · '+esc(req)+'</p>':'')+(c.note?'<p class="req">'+esc(c.note)+'</p>':'')+'<div class="links">'+link(c.url,"课程资料")+(c.videoLink?link(c.videoLink,c.video==="5"?"项目展示":"视频入口"):"")+(id==="CS231N"?link("https://cs231n.stanford.edu/2024/slides/2024/lecture_13.pdf","扩散讲义"):"")+(["CS336","CS329Z"].includes(id)?link(c.url,"日程与作业"):"")+'</div>'+(w||more[id]?'<details><summary>'+(w?'参考资料与实践验收':'选课提示')+'</summary><p>'+esc(more[id]||"")+'</p>'+(w?'<p>'+(w[2]?link(w[2],w[0]):esc(w[0]))+'</p><p>'+esc(w[1])+'</p><label><input type="checkbox" data-task="'+id+'" '+(projects.has(id)?"checked":"")+'> 已完成实践</label>':"")+'</details>':"")+'</article>'}
 function render() {
   const [label, note, sequence, groups] = routes[el("route").value];
   const steps = sequence.split(" ").map(step=>step.split("/"));
-  const next = currentTargets(steps, completed);
+  const pending=steps.filter(a=>!a.some(id=>completed.has(id))),next=pending.map(a=>a.filter(id=>statusMap[id]!==4)).find(a=>a.length)||[];
+const core=routes.all[2].split(' ');
+el("metrics").innerHTML=['路线步骤 '+(steps.length-pending.length)+' / '+steps.length,'工程核心 '+core.filter(id=>completed.has(id)).length+' / '+core.length,'实践项目 '+projects.size+' / '+Object.keys(work).length].map(x=>'<span>'+x+'</span>').join('');
   const inRoute = new Set(steps.flat());
   const q = el("query").value.trim().toLowerCase().replace(/\s+/g,"");
-  el("pathTitle").textContent = next.length ? "推荐顺序 · " + label : "已完成推荐路线 · " + label;
-  el("routeNote").textContent = note + " 推荐项可用等效知识标记完成。";
+  el("pathTitle").textContent = pending.length ? (next.length?"推荐顺序 · ":"余下课程已跳过 · ") + label : "已完成推荐路线 · " + label;
+  el("routeNote").textContent = note + " 等效知识计入完成，跳过不计。";
   el("path").innerHTML = steps.map(options=>{
     return options.map(id=>'<a class="'+(completed.has(id)?'passed':next.includes(id)?'current':'')+'" href="#'+id+'" data-course-jump="'+id+'">'+id+'</a>').join(" <span>或</span> ");
   }).join(' <span aria-hidden="true">→</span> ');
   const visible = courses.filter(c=>
-    (!groups.length || c.level<2 || groups.includes(c.group) || inRoute.has(c.id)) &&
-    (!q || [c.codes,c.name,c.group,c.summary].join("").toLowerCase().replace(/\s+/g,"").includes(q)) &&
-    (!el("videos").checked || ["1","2","3"].includes(c.video)) &&
+    (!el("only").checked||inRoute.has(c.id)) && (!el("fav").checked||stars.has(c.id)) && (el("filter").value===""||Number(el("filter").value)===(statusMap[c.id]||0)) &&
+    (!q || [c.codes,c.name,c.group,c.summary,work[c.id]?.join(" "),more[c.id],c.note].join("").toLowerCase().replace(/\s+/g,"").includes(q)) &&
+    (!el("videos").value || (el("videos").value==="public"?["1","2","3"].includes(c.video):el("videos").value===c.video)) &&
     (!el("hide").checked || !completed.has(c.id))
   );
   el("count").textContent = completed.size+" / "+courses.length;
@@ -150,45 +185,33 @@ function render() {
   el("progress").value = completed.size;
   const unlocked = c => !completed.has(c.id) && c.prerequisites.length > 0 &&
     c.prerequisites.every(options => options.some(id => completed.has(id)));
-  const sections = stages.map(([name,desc],stage)=>{
+  el("results").textContent="显示 "+visible.length+" / "+courses.length+" 门课程　·　"+(el("only").checked?"当前路线":"全部方向");const sections = stages.map(([name,desc],stage)=>{
     const list = visible.filter(c=>c.level===stage);
     if (!list.length) return "";
-    const cards = Object.entries(Object.groupBy(list,c=>c.group)).map(([group,items])=>
+    const cards = Object.entries(list.reduce((a,c)=>{(a[c.group]??=[]).push(c);return a},{})).map(([group,items])=>
       '<div class="group"><h3>'+group+'</h3><div class="cards">'+items.map(c=>card(c,next.includes(c.id),unlocked(c))).join("")+'</div></div>'
     ).join("");
     return '<section class="level" id="stage'+stage+'"><div class="level-head"><h2>'+name+'</h2><p>'+desc+'</p></div>'+cards+'</section>';
   });
   el("levels").innerHTML = sections.join("") || '<p class="empty">没有符合当前条件的课程。试试清除搜索或筛选。</p>';
-  el("nav").innerHTML = stages.map(([name],i)=>sections[i]?'<a href="#stage'+i+'">'+name+'</a>':"").join("");
+  el("nav").innerHTML = stages.map(([name],i)=>sections[i]?'<a href="#stage'+i+'">0'+(i+1)+'　'+name+'</a>':"").join("");
 }
 el("route").innerHTML = Object.entries(routes).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join("");
-el("route").value = savedRoute;
-el("route").addEventListener("change",()=>{save();render()});
-el("query").addEventListener("input",render);
-el("videos").addEventListener("change",render);
-el("hide").addEventListener("change",render);
-el("levels").addEventListener("click",event=>{
-  const button = event.target.closest("button[data-id]");
-  if (!button) return;
-  const id = button.dataset.id;
-  if (completed.has(id)) completed.delete(id);
-  else completed.add(id);
-  save();
-  render();
-  (el(id)?.querySelector("button") || el("hide")).focus({preventScroll:true});
-});
-document.addEventListener("click",event=>{
-  const jump = event.target.closest("[data-course-jump], .hero a[href^='#']");
-  if (!jump) return;
-  const id = jump.getAttribute("href").slice(1);
-  if (!el(id)) {
-    el("query").value = "";
-    el("videos").checked = false;
-    el("hide").checked = false;
-    render();
-    if (!el(id)) { el("route").value="all"; save(); render(); }
-  }
-});
+
+el("route").value="all";el("filter").innerHTML='<option value="">全部状态</option>'+options(-1);
+el("stats").textContent=courses.length+" 门课程　 /　 "+Object.keys(routes).length+" 条路线　 /　 "+Object.keys(work).length+" 项实践　 ·　 V2.0  2026.12";
+try{const data=localStorage.getItem(key)||localStorage.getItem("stanford-ai-courses-v1");if(data)merge(JSON.parse(data))}catch{el("persist").textContent="无法读取本地进度，请导入备份。"}
+function reset(){for(const id of ["filter","videos","query"])el(id).value="";for(const id of ["only","hide","fav"])el(id).checked=false;render()}
+el("reset").onclick=reset;el("query").oninput=render;
+for(const id of ["filter","videos","only","hide","fav"])el(id).onchange=render;
+el("route").onchange=()=>{reset();el("only").checked=el("route").value!=="all"&&el("route").value!=="open";if(el("route").value==="open")el("videos").value="2";save();render()};
+el("levels").onchange=e=>{let {task,state}=e.target.dataset;if(task){projects[e.target.checked?"add":"delete"](task);save();let old=el(task).getBoundingClientRect().top;render();el(task).querySelector("details").open=true;window.scrollBy(0,el(task).getBoundingClientRect().top-old)}
+if(state){let v=+e.target.value;statusMap[state]=v;completed[[2,3].includes(v)?"add":"delete"](state);save();render();if(!el(state))tell("状态已更新，课程已按筛选条件隐藏")}};
+document.addEventListener("click",e=>{let id=e.target.dataset.star;if(id){stars[stars.has(id)?"delete":"add"](id);save();render();return}
+let a=e.target.closest('a[href^="#"]');if(a){id=a.hash.slice(1);if(!el(id)&&byId[id]){reset();tell("已清除筛选并定位到 "+id)}}});
+el("out").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:"application/json"}));a.download="stanford-ai-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+el("imp").onclick=()=>el("file").click();
+el("file").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>1000000)throw Error();merge(JSON.parse(await f.text()));save();reset();tell("进度已合并，已完成的记录优先")}catch{tell("请使用有效的路线图 JSON 备份")}e.target.value=""};
+document.querySelectorAll("footer a").forEach(a=>{a.target="_blank";a.rel="noopener noreferrer"});
 render();
-</script>
-</html>
+</script></html>
